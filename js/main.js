@@ -77,10 +77,10 @@ const no = (x, y) => { ban(VONG(96), x, y, [{ transform: 'scale(.1)', opacity: 1
 $$('.tranh').forEach(t => nghieng(t, $('.mon', t), 6));
 const giua = e => { const r = e.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2, r]; };
 
-/* bạn thỏ: chạm thì nhảy, sáu mục từ nhún lần lượt */
+/* nơ trên cuốn từ điển: chạm thì sáu mục từ nhún lần lượt */
 {
-  const t = $('.tho');
-  t.addEventListener('click', () => { t.animate([{ transform: 'none' }, { transform: 'scale(1.1,.86)', offset: .15 }, { transform: 'translateY(-30%) rotate(6deg)', offset: .45 }, { transform: 'scale(1.08,.9)', offset: .8 }, { transform: 'none' }], { duration: 850, easing: 'ease-out' }); const [x, , r] = giua(t); toe(x, r.top + 20, 14); $$('.phai a').forEach((a, i) => a.animate([{ translate: '0 0' }, { translate: '0 -14%', background: '#fbdfe3' }, { translate: '0 0' }], { duration: 520, delay: 200 + i * 130, easing: 'ease-out' })); });
+  const t = $('.v-no');
+  t.addEventListener('click', () => { const [x, , r] = giua(t); toe(x, r.top + 20, 14); $$('.phai a').forEach((a, i) => a.animate([{ translate: '0 0' }, { translate: '0 -14%', background: '#fbdfe3' }, { translate: '0 0' }], { duration: 520, delay: 200 + i * 130, easing: 'ease-out' })); });
 }
 $$('.st-hinh').forEach(b => b.addEventListener('click', () => { b.animate([{ transform: 'none' }, { transform: 'translateY(-24px) rotate(-8deg) scale(1.07)' }, { transform: 'scale(1.08,.9)' }, { transform: 'none' }], { duration: 700, easing: 'ease-out' }); const [x, y] = giua(b); toe(x, y, 14); }));
 
@@ -97,13 +97,13 @@ $$('.st-hinh').forEach(b => b.addEventListener('click', () => { b.animate([{ tra
   });
   $('#ghMoi').addEventListener('click', chia); chia();
 }
-const CA_TU = false, LINH_VAT = '<img src="assets/img/lv.webp" alt="">';
-/* phần nào hiện lần đầu: thỏ nhảy ngang, hoặc một dải nốt nhạc lượn qua */
-let lanG = 0; const GIO = () => { const w = innerWidth, H = innerHeight, d = lanG % 4 < 2 ? 1 : -1; if (lanG++ % 2) { const y0 = H * ng(.35, .6), n = 15; for (let i = 0; i < n; i++) setTimeout(() => ban(ANH(['nhac', 'nhac2', 'lanh'][i % 3], i % 3 > 1 ? 24 : 42), d > 0 ? i / n * w * 1.06 : w - i / n * w * 1.06, y0 - Math.sin(i / n * 6.3) * H * .14, [{ transform: 'translateY(26px) scale(.2)', opacity: 0 }, { transform: 'none', opacity: 1, offset: .25 }, { transform: 'translateY(-14px) rotate(9deg)', opacity: 1, offset: .7 }, { transform: 'translateY(-54px) rotate(-6deg)', opacity: 0 }], 1700, 'ease-out'), i * 85); return; } const s = kep(w * .11, 90, 240), y = H * .72, N = 25; ban(`<img src="assets/img/bay.webp" alt="" style="display:block;width:${s}px;max-width:none;margin:${-s / 2}px 0 0 ${-s / 2}px">`, d > 0 ? -s : w + s, y, Array.from({ length: N }, (_, i) => { const t = i / (N - 1), h = Math.abs(Math.sin(t * 3.1416 * 4)); return { transform: `translate(${d * (w + 2 * s) * t}px,${-h * H * .2}px) scaleX(${d}) rotate(${(h - .5) * -14}deg) scale(1,${h < .15 ? .86 : 1})` }; }), 2600, 'linear'); for (let i = 1; i < 4; i++) setTimeout(() => toe(d > 0 ? -s + (w + 2 * s) * i / 4 : w + s - (w + 2 * s) * i / 4, y + s * .3, 5, .6), 2600 * i / 4); };
+const CA_TU = false, LINH_VAT = '<img src="assets/img/no.webp" alt="">';
+/* phần nào hiện lần đầu: một dải nốt nhạc lượn qua */
+let lanG = 0; const GIO = () => { const w = innerWidth, H = innerHeight, d = lanG++ % 2 ? -1 : 1; const y0 = H * ng(.35, .6), n = 15; for (let i = 0; i < n; i++) setTimeout(() => ban(ANH(['nhac', 'nhac2', 'lanh'][i % 3], i % 3 > 1 ? 24 : 42), d > 0 ? i / n * w * 1.06 : w - i / n * w * 1.06, y0 - Math.sin(i / n * 6.3) * H * .14, [{ transform: 'translateY(26px) scale(.2)', opacity: 0 }, { transform: 'translateY(0)', opacity: 1, offset: .25 }, { transform: 'translateY(-14px) rotate(9deg)', opacity: 1, offset: .7 }, { transform: 'translateY(-54px) rotate(-6deg)', opacity: 0 }], 1700, 'ease-out'), i * 85); };
 {
   const san = $('#ket'), troi = $('.troi-dem'), co = () => kep(innerWidth * .07, 60, 170); let h = 0;
   const bay = (x, y) => { const c = san.offsetHeight, x0 = innerWidth * .5, y0 = c * .72, s = ng(38, 60) * kep(innerWidth / 1440, .7, 1.7), e = document.createElement('img'); e.src = `assets/img/${h++ % 2 ? 'nhac2' : 'nhac'}.webp`; e.alt = ''; e.className = 'not-bay'; e.style.cssText = `left:${x0 - s / 2}px;top:${y0 - s / 2}px;width:${s}px`; troi.append(e); const dx = x - x0, dy = y - y0; e.animate(Array.from({ length: 9 }, (_, i) => { const t = i / 8; return { transform: `translate(${dx * t + Math.sin(t * 9.4) * 34}px,${dy * t}px) rotate(${Math.sin(t * 9.4) * 16}deg) scale(${.4 + t * .8})` }; }), { duration: 1500, easing: 'ease-out', fill: 'both' }).onfinish = () => { e.remove(); phaoHoa(troi, x, y, ['#ffffff', '#f3c6cd', '#f6dfae', '#e3a5b1'], h % 2 ? 'tim' : 'tron', co()); }; };
-  san.addEventListener('click', e => { if (e.target.closest('a')) return; const r = san.getBoundingClientRect(); bay(e.clientX, kep(e.clientY - r.top, r.height * .08, r.height * .6)); $('.k-be').animate([{ scale: '1' }, { scale: '1.08 .92' }, { scale: '1' }], { duration: 420 }); });
+  san.addEventListener('click', e => { if (e.target.closest('a')) return; const r = san.getBoundingClientRect(); bay(e.clientX, kep(e.clientY - r.top, r.height * .08, r.height * .6)); });
   const hoi = () => { if (san.classList.contains('song') && !document.hidden && !$('dialog[open]') && san.getBoundingClientRect().top < innerHeight * .5) bay((Math.random() < .5 ? ng(.08, .28) : ng(.72, .92)) * innerWidth, ng(.12, .5) * san.offsetHeight); setTimeout(hoi, ng(1700, 2900)); }; hoi();
 }
 /* lớp hiệu ứng thứ hai */
